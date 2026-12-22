@@ -1,0 +1,203 @@
+{
+  "name": "ServiceRequest",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "title": "Product ID"
+    },
+    "product_name": {
+      "type": "string",
+      "title": "Product name"
+    },
+    "product_brand": {
+      "type": "string",
+      "title": "Brand"
+    },
+    "product_model": {
+      "type": "string",
+      "title": "Model"
+    },
+    "product_category": {
+      "type": "string",
+      "title": "Category"
+    },
+    "type": {
+      "type": "string",
+      "title": "Service type",
+      "enum": [
+        "repair",
+        "maintenance"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "issue_category": {
+      "type": "string",
+      "title": "Issue category"
+    },
+    "maintenance_type": {
+      "type": "string",
+      "title": "Maintenance type"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "photo_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Photos"
+    },
+    "address": {
+      "type": "string",
+      "title": "Service address"
+    },
+    "city": {
+      "type": "string",
+      "title": "City"
+    },
+    "pincode": {
+      "type": "string",
+      "title": "PIN code"
+    },
+    "preferred_date": {
+      "type": "string",
+      "title": "Preferred date"
+    },
+    "time_slot": {
+      "type": "string",
+      "title": "Time slot"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Requested",
+        "Partner Assigned",
+        "Inspection Pending",
+        "Quote Sent",
+        "Awaiting Customer Approval",
+        "Approved",
+        "In Progress",
+        "Completed",
+        "Cancelled"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "purple",
+        "yellow",
+        "green",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    "partner_user_id": {
+      "type": "string",
+      "title": "Assigned partner user"
+    },
+    "partner_profile_id": {
+      "type": "string",
+      "title": "Assigned partner profile"
+    },
+    "partner_name": {
+      "type": "string",
+      "title": "Partner name"
+    },
+    "customer_name": {
+      "type": "string",
+      "title": "Customer name"
+    },
+    "customer_phone": {
+      "type": "string",
+      "title": "Customer phone"
+    },
+    "quoted_amount": {
+      "type": "number",
+      "title": "Quoted amount"
+    },
+    "final_amount": {
+      "type": "number",
+      "title": "Final amount"
+    },
+    "parts_used": {
+      "type": "string",
+      "title": "Parts used"
+    },
+    "inspection_notes": {
+      "type": "string",
+      "title": "Inspection notes"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "title": "Scheduled date"
+    },
+    "completed_at": {
+      "type": "string",
+      "title": "Completed on"
+    },
+    "cancel_reason": {
+      "type": "string",
+      "title": "Cancellation reason"
+    }
+  },
+  "required": [
+    "product_id",
+    "type",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.partner_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.partner_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

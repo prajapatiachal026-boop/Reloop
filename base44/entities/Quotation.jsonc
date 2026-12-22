@@ -1,0 +1,126 @@
+{
+  "name": "Quotation",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "title": "Service request"
+    },
+    "product_name": {
+      "type": "string",
+      "title": "Product name"
+    },
+    "customer_id": {
+      "type": "string",
+      "title": "Customer user ID"
+    },
+    "customer_name": {
+      "type": "string",
+      "title": "Customer name"
+    },
+    "partner_user_id": {
+      "type": "string",
+      "title": "Partner user ID"
+    },
+    "partner_name": {
+      "type": "string",
+      "title": "Partner business"
+    },
+    "inspection_notes": {
+      "type": "string",
+      "title": "Inspection details"
+    },
+    "parts_cost": {
+      "type": "number",
+      "title": "Parts cost"
+    },
+    "labour_cost": {
+      "type": "number",
+      "title": "Labour cost"
+    },
+    "additional_charges": {
+      "type": "number",
+      "title": "Additional charges"
+    },
+    "platform_fee": {
+      "type": "number",
+      "title": "Platform fee"
+    },
+    "tax": {
+      "type": "number",
+      "title": "Tax"
+    },
+    "total": {
+      "type": "number",
+      "title": "Total"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date",
+      "title": "Valid until"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Pending",
+        "Accepted",
+        "Rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ]
+    }
+  },
+  "required": [
+    "request_id",
+    "partner_user_id",
+    "total"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.customer_id": "{{user.id}}"
+        },
+        {
+          "data.partner_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.partner_user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.customer_id": "{{user.id}}"
+        },
+        {
+          "data.partner_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

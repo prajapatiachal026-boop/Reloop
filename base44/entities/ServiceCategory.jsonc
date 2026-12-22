@@ -1,0 +1,55 @@
+{
+  "name": "ServiceCategory",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Category name"
+    },
+    "service": {
+      "type": "string",
+      "title": "Service",
+      "enum": [
+        "Repair",
+        "Maintenance",
+        "Resale",
+        "Recycling"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "yellow"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "active": {
+      "type": "boolean",
+      "title": "Active"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

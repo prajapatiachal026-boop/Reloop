@@ -1,0 +1,151 @@
+{
+  "name": "ResaleRequest",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "title": "Product ID"
+    },
+    "product_name": {
+      "type": "string",
+      "title": "Product name"
+    },
+    "brand": {
+      "type": "string",
+      "title": "Brand"
+    },
+    "model": {
+      "type": "string",
+      "title": "Model"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category"
+    },
+    "purchase_year": {
+      "type": "number",
+      "title": "Purchase year"
+    },
+    "original_price": {
+      "type": "number",
+      "title": "Original purchase price"
+    },
+    "condition": {
+      "type": "string",
+      "title": "Condition"
+    },
+    "battery_health": {
+      "type": "string",
+      "title": "Battery health"
+    },
+    "photo_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Photos"
+    },
+    "accessories": {
+      "type": "string",
+      "title": "Accessories available"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "indicative_estimate": {
+      "type": "number",
+      "title": "Indicative estimate"
+    },
+    "offer_amount": {
+      "type": "number",
+      "title": "Partner offer"
+    },
+    "offer_notes": {
+      "type": "string",
+      "title": "Offer notes"
+    },
+    "partner_name": {
+      "type": "string",
+      "title": "Resale partner"
+    },
+    "customer_name": {
+      "type": "string",
+      "title": "Customer name"
+    },
+    "customer_phone": {
+      "type": "string",
+      "title": "Customer phone"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Submitted",
+        "Under Review",
+        "Offer Sent",
+        "Accepted",
+        "Rejected",
+        "Completed"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "purple",
+        "green",
+        "red",
+        "green"
+      ]
+    },
+    "completed_at": {
+      "type": "string",
+      "title": "Completed on"
+    }
+  },
+  "required": [
+    "product_id",
+    "product_name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

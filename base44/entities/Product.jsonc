@@ -1,0 +1,141 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Product name"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category",
+      "enum": [
+        "Smartphones",
+        "Laptops",
+        "Tablets",
+        "Smartwatches",
+        "Home Appliances",
+        "Electronics",
+        "Other"
+      ]
+    },
+    "brand": {
+      "type": "string",
+      "title": "Brand"
+    },
+    "model": {
+      "type": "string",
+      "title": "Model"
+    },
+    "serial_number": {
+      "type": "string",
+      "title": "Serial number"
+    },
+    "reloop_id": {
+      "type": "string",
+      "title": "RELOOP product ID"
+    },
+    "purchase_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Purchase date"
+    },
+    "purchase_price": {
+      "type": "number",
+      "title": "Purchase price (INR)"
+    },
+    "warranty_expiry": {
+      "type": "string",
+      "format": "date",
+      "title": "Warranty expiry"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Product image"
+    },
+    "invoice_uri": {
+      "type": "string",
+      "title": "Invoice file"
+    },
+    "condition": {
+      "type": "string",
+      "title": "Condition",
+      "enum": [
+        "Excellent",
+        "Good",
+        "Fair",
+        "Poor"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "red"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Active",
+        "Resold",
+        "Recycled"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "gray"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "brand"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

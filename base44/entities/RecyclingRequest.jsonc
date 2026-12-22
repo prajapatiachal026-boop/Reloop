@@ -1,0 +1,138 @@
+{
+  "name": "RecyclingRequest",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "title": "Product ID"
+    },
+    "product_name": {
+      "type": "string",
+      "title": "Product name"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category"
+    },
+    "method": {
+      "type": "string",
+      "title": "Collection method",
+      "enum": [
+        "Pickup",
+        "Drop-off"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "address": {
+      "type": "string",
+      "title": "Pickup address"
+    },
+    "city": {
+      "type": "string",
+      "title": "City"
+    },
+    "pincode": {
+      "type": "string",
+      "title": "PIN code"
+    },
+    "preferred_date": {
+      "type": "string",
+      "title": "Preferred date"
+    },
+    "partner_profile_id": {
+      "type": "string",
+      "title": "Recycling partner"
+    },
+    "partner_name": {
+      "type": "string",
+      "title": "Recycling partner name"
+    },
+    "customer_name": {
+      "type": "string",
+      "title": "Customer name"
+    },
+    "customer_phone": {
+      "type": "string",
+      "title": "Customer phone"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Request Submitted",
+        "Collection Scheduled",
+        "Collected",
+        "Received by Partner",
+        "Processing",
+        "Completed",
+        "Cancelled"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "blue",
+        "purple",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    },
+    "completed_at": {
+      "type": "string",
+      "title": "Completed on"
+    }
+  },
+  "required": [
+    "product_id",
+    "product_name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
